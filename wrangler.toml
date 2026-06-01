@@ -1,0 +1,24 @@
+name = "video-site-api"
+main = "apps/worker/src/index.ts"
+compatibility_date = "2026-05-26"
+# Public repository template. Copy this file or edit it for your own Cloudflare
+# account before deploying. Do not commit live resource IDs or private domains.
+#
+# routes = [
+#   { pattern = "example.com/*", zone_name = "example.com" }
+# ]
+
+[assets]
+directory = "./apps/web/dist"
+not_found_handling = "single-page-application"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "video-site-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "00000000000000000000000000000000"
